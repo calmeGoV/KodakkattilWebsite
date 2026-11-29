@@ -112,7 +112,7 @@ export function SiteFooter() {
                 className="inline-flex flex-wrap items-center gap-x-2 py-0.5 hover:text-accent-glow"
               >
                 <span className="text-surface/60">Instagram</span>
-                <span>Kodakkattil_ayurvedics</span>
+                <span>kodakkattil__ayurvedics</span>
               </a>
             </div>
           </div>
