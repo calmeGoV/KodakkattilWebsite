@@ -103,16 +103,15 @@ function GenerationSection({
         )}
       />
 
-      {/* ── Left column: era, name, verse ─────────────────────────── */}
+      {/* ── Left column: name, portrait, verse ──────────────────────── */}
       <Reveal className="pl-8 lg:col-span-5 lg:pl-10">
-        <p className="label-caps text-accent-glow">
-          {gen.era}
-          {gen.placeholder && (
-            <PlaceholderBadge className="ml-2 align-middle" />
-          )}
-        </p>
+        {gen.placeholder && (
+          <p className="mb-3">
+            <PlaceholderBadge />
+          </p>
+        )}
 
-        <h2 className="mt-3 font-display text-3xl font-semibold text-surface">
+        <h2 className="font-display text-3xl font-semibold text-surface">
           {gen.name}
         </h2>
         <p className="label-caps mt-3 text-surface/45">{gen.title}</p>

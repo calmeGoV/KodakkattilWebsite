@@ -98,7 +98,6 @@
     line-height: var(--text-base--line-height);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
   }
 
   h1,

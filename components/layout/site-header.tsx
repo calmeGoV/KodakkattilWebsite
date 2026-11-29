@@ -37,7 +37,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -46,19 +46,20 @@ export function SiteHeader() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 bg-surface/92 backdrop-blur-[6px] transition-shadow duration-200",
-        scrolled && "hairline-b",
-      )}
-    >
-      <div className="mx-auto flex h-[4.5rem] max-w-[84rem] items-center justify-between gap-6 px-5 lg:px-10">
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-[60] bg-surface/92 backdrop-blur-[6px] transition-shadow duration-200",
+          (scrolled || open) && "hairline-b",
+        )}
+      >
+        <div className="mx-auto flex h-[4.5rem] max-w-[84rem] items-center justify-between gap-6 px-5 lg:px-10">
         <Wordmark />
 
         <nav aria-label={t("nav.primary")} className="hidden xl:block">
@@ -132,7 +133,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label={t("nav.menu")}
-          className="hairline-t max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-surface-raised px-5 pb-10 pt-4 xl:hidden"
+          className="hairline-t hairline-b fixed inset-x-0 top-[4.5rem] z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-surface-raised px-5 pb-10 pt-4 shadow-lg xl:hidden"
         >
           <ul className="flex flex-col">
             {NAV.map((item) => (
@@ -151,6 +152,8 @@ export function SiteHeader() {
           </ButtonLink>
         </div>
       )}
-    </header>
+      </header>
+      <div className="h-[4.5rem]" aria-hidden="true" />
+    </>
   );
 }

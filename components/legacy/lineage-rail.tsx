@@ -164,7 +164,7 @@ export function LineageRail({
                       lit ? "text-accent-glow" : "text-surface/35",
                     )}
                   >
-                    {isTodo(gen.era) ? `0${gen.order}` : gen.era.split("–")[0].trim()}
+                    {String(gen.order).padStart(2, "0")}
                   </span>
                 </li>
               );
@@ -173,7 +173,7 @@ export function LineageRail({
         </div>
 
         {/* ── Rail controls ───────────────────────────────────────────── */}
-        <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="mt-6 flex items-center justify-between gap-4 lg:hidden">
           <p className="max-w-[44ch] text-xs text-surface/50">
             {t("legacy.rail.instructions")}
           </p>
@@ -203,10 +203,12 @@ export function LineageRail({
         aria-label={t("legacy.rail.label")}
         data-snap
         className={cn(
-          "rail-scroll relative mt-8 flex snap-x snap-mandatory gap-8 overflow-x-auto",
-          "scroll-px-5 px-5 pb-6 lg:scroll-px-10 lg:px-10",
-          // Let the last leaf rest against the right edge rather than the gutter.
-          "[&>*:last-child]:mr-5 lg:[&>*:last-child]:mr-10",
+          "rail-scroll relative mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto",
+          "scroll-px-5 px-5 pb-6",
+          // Let the last leaf rest against the right edge rather than the gutter on mobile.
+          "[&>*:last-child]:mr-5",
+          // On desktop, center all four leaves inside the 84rem container aligned with the cord and header.
+          "lg:mx-auto lg:grid lg:max-w-[84rem] lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-10 lg:pb-0 lg:[&>*:last-child]:mr-0",
         )}
       >
         {generations.map((gen, i) => (
@@ -281,7 +283,6 @@ function LineageLeaf({
   total: number;
 }) {
   const nameMissing = isTodo(gen.name);
-  const eraMissing = isTodo(gen.era);
 
   return (
     <article
@@ -289,7 +290,7 @@ function LineageLeaf({
       className={cn(
         "group relative flex w-[19rem] shrink-0 snap-start flex-col",
         "border border-accent/20 bg-[#132C21] p-6 transition-colors duration-200",
-        "hover:border-accent/50 sm:w-[21rem] lg:w-[23rem]",
+        "hover:border-accent/50 sm:w-[21rem] lg:w-auto",
       )}
     >
       {/* Generation numeral, letterpress-heavy, in brass. */}
@@ -306,11 +307,7 @@ function LineageLeaf({
         </span>
       </div>
 
-      <p className="label-caps mt-5 text-accent-glow">
-        {eraMissing ? <PlaceholderBadge label={gen.era} /> : gen.era}
-      </p>
-
-      <h3 className="mt-2 font-display text-xl font-semibold text-surface">
+      <h3 className="mt-5 font-display text-xl font-semibold text-surface">
         {nameMissing ? (
           <span className="inline-flex flex-col items-start gap-2">
             <span className="text-surface/40">Name to be confirmed</span>
@@ -325,12 +322,17 @@ function LineageLeaf({
 
       <div className="mt-6">
         <ArchivalImage
-          src={gen.image}
+          src={gen.portrait ?? gen.image}
           placeholderKey={gen.name}
           placeholderOrdinal={index}
-          alt={copy(gen.artifact, `Archival image, generation ${index + 1}`)}
-          className="aspect-[4/3] w-full"
-          sizes="(max-width: 640px) 80vw, 23rem"
+          alt={
+            gen.portrait
+              ? `Portrait of ${gen.name}`
+              : copy(gen.artifact, `Archival image, generation ${index + 1}`)
+          }
+          className="aspect-[4/5] w-full"
+          imageClassName={gen.portrait ? "object-[center_15%]" : undefined}
+          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 21rem, 20rem"
         />
         {/* Letterpress caption under the plate. */}
         <p className="mt-3 border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50">
