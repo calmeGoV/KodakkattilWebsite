@@ -54,12 +54,12 @@ export function VoicesOfTrust({
   return (
     <section
       aria-labelledby="voices-heading"
-      className="hairline-b bg-surface-raised py-20 lg:py-28"
+      className="hairline-b overflow-x-clip bg-surface-raised py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[84rem] px-5 lg:px-10">
         {/* ── Header ─────────────────────────────────────────────────── */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <Reveal className="min-w-0 lg:col-span-7">
             <p className="label-caps flex items-center gap-3 text-accent-ink">
               <span className="inline-block h-px w-8 bg-accent" aria-hidden="true" />
               {kicker}

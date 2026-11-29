@@ -4,7 +4,10 @@ export type SpecialitySlug =
   | "womens-care"
   | "mental-health";
 
-export type ConsultationMode = "in-person" | "teleconsultation";
+export type ConsultationMode =
+  | "in-person"
+  | "teleconsultation"
+  | "video-consultation";
 
 export type TestimonialGroup =
   | "pregnancy"

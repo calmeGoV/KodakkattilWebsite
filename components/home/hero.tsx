@@ -40,45 +40,47 @@ export function Hero() {
         the crop it actually used. <source media> is resolved by the browser
         before any bytes move, so exactly one file is ever fetched.
       */}
-      <picture className="absolute inset-0 -z-10">
-        <source
-          media="(min-width: 1024px)"
-          srcSet={heroPhoto.wide.srcset}
-          sizes="100vw"
-          type="image/webp"
-        />
-        <source
-          srcSet={heroPhoto.narrow.srcset}
-          sizes="100vw"
-          type="image/webp"
-        />
-        <img
-          src={heroPhoto.wide.fallback}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[75%_center] lg:object-[75%_center] max-lg:object-[center_top]"
-          style={{
-            backgroundImage: `url(${heroPhoto.blurDataURL})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-      </picture>
+      <div className="relative h-[22rem] w-full overflow-hidden sm:h-[26rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-full">
+        <picture className="block h-full w-full">
+          <source
+            media="(min-width: 1024px)"
+            srcSet={heroPhoto.wide.srcset}
+            sizes="100vw"
+            type="image/webp"
+          />
+          <source
+            srcSet={heroPhoto.narrow.srcset}
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src={heroPhoto.wide.fallback}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[center_20%] lg:object-[75%_center]"
+            style={{
+              backgroundImage: `url(${heroPhoto.blurDataURL})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+        </picture>
 
-      {/* ── Scrim ───────────────────────────────────────────────────── */}
-      {/* Left-to-right on wide screens, top-down on narrow ones. Both land
-          the copy on effectively solid khadi. */}
-      <div
-        aria-hidden="true"
-        className={
-          // Narrow: opaque at the foot, clear by 45% so the faces stay bright.
-          "absolute inset-0 -z-10 bg-gradient-to-t from-surface from-30% via-surface/80 via-46% to-transparent to-62% " +
-          // Wide: protects the left third only, gone by 58%.
-          "lg:bg-gradient-to-r lg:from-surface lg:from-0% lg:via-surface/55 lg:via-30% lg:to-transparent lg:to-58%"
-        }
-      />
+        {/* ── Scrim ───────────────────────────────────────────────────── */}
+        {/* Mobile: gentle bottom fade into the solid khadi ground below so the
+            faces stay clear and every line of copy has full contrast.
+            Wide: protects the left column only, gone by 64%. */}
+        <div
+          aria-hidden="true"
+          className={
+            "pointer-events-none absolute inset-0 " +
+            "bg-gradient-to-t from-surface via-surface/20 via-25% to-transparent to-55% " +
+            "lg:bg-gradient-to-r lg:from-surface lg:from-0% lg:via-surface/75 lg:via-38% lg:to-transparent lg:to-64%"
+          }
+        />
+      </div>
 
       {/* ── Copy ────────────────────────────────────────────────────── */}
       <div className="mx-auto grid max-w-[84rem] grid-cols-1 px-5 lg:grid-cols-12 lg:px-10">
@@ -92,7 +94,7 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="col-span-1 flex min-h-[40rem] flex-col justify-end pb-14 pt-[22rem] lg:col-span-6 lg:min-h-[42rem] lg:justify-center lg:pb-24 lg:pt-24">
+        <div className="col-span-1 flex flex-col pb-12 pt-4 lg:col-span-6 lg:min-h-[42rem] lg:justify-center lg:pb-24 lg:pt-24">
           <Reveal>
             <p className="label-caps flex flex-wrap items-center gap-2 text-accent-ink">
               {isTodo(hero.eyebrow) ? (
@@ -158,7 +160,7 @@ export function Hero() {
             <dl className="mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-accent/35 pt-5">
               {[
                 { v: "150+", l: "years" },
-                { v: "5", l: "generations" },
+                { v: "4", l: "generations" },
                 { v: "4", l: "specialities" },
               ].map((item) => (
                 <div key={item.l} className="flex items-baseline gap-2">

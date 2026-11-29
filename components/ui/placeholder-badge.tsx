@@ -24,8 +24,8 @@ export function PlaceholderBadge({ kind = "placeholder", label, className }: Pro
   return (
     <span
       className={cn(
-        "label-caps inline-flex items-center gap-1.5 rounded-xs border border-danger/70",
-        "bg-danger/10 px-1.5 py-0.5 text-[0.625rem] leading-none text-danger",
+        "label-caps inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-xs border border-danger/70",
+        "bg-danger/10 px-1.5 py-0.5 text-[0.625rem] leading-snug text-danger",
         className,
       )}
       data-dev-placeholder={kind}

@@ -34,7 +34,7 @@ export function Pillars() {
   const { pillars } = home.sections;
 
   return (
-    <section className="hairline-b bg-surface py-20 lg:py-28">
+    <section className="hairline-b overflow-x-clip bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-[84rem] px-5 lg:px-10">
         <SectionHeader
           kicker={pillars.kicker}
@@ -42,13 +42,13 @@ export function Pillars() {
           cta={pillars.cta}
         />
 
-        <ul className="mt-14 grid gap-5 lg:grid-cols-12">
+        <ul className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {specialities.map((s, i) => (
             <Reveal
               as="li"
               key={s.slug}
               index={i}
-              className={cn("flex", LAYOUT[s.slug])}
+              className={cn("flex min-w-0", LAYOUT[s.slug])}
             >
               <PillarCard speciality={s} />
             </Reveal>

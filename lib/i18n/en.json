@@ -38,6 +38,7 @@
   "doctors.modes": "Consultation",
   "doctors.inPerson": "In person",
   "doctors.teleconsultation": "Teleconsultation",
+  "doctors.videoConsultation": "Video consultation",
   "doctors.founder": "Founder",
 
   "testimonials.rating": "out of 5",

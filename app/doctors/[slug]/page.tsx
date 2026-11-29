@@ -110,7 +110,9 @@ export default async function DoctorProfilePage({ params }: Params) {
                     >
                       {m === "in-person"
                         ? t("doctors.inPerson")
-                        : t("doctors.teleconsultation")}
+                        : m === "video-consultation"
+                          ? t("doctors.videoConsultation")
+                          : t("doctors.teleconsultation")}
                     </span>
                   ))}
                 </dd>

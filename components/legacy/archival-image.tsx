@@ -11,6 +11,7 @@ type Props = {
   placeholderOrdinal?: number;
   alt: string;
   className?: string;
+  imageClassName?: string;
   sizes?: string;
   priority?: boolean;
 };
@@ -26,6 +27,7 @@ export function ArchivalImage({
   src,
   alt,
   className,
+  imageClassName,
   sizes,
   priority,
   placeholderKey,
@@ -48,7 +50,7 @@ export function ArchivalImage({
         loading={priority ? undefined : "lazy"}
         decoding="async"
         sizes={sizes ?? "(max-width: 768px) 80vw, 30vw"}
-        className={cn("object-cover", !isPlaceholder && "duotone")}
+        className={cn("object-cover", !isPlaceholder && "duotone", imageClassName)}
       />
       {/* A hairline inside the frame, so the image reads as mounted. */}
       <span

@@ -15,7 +15,7 @@ export function DoctorRail() {
   const { doctors: section } = home.sections;
 
   return (
-    <section className="hairline-b bg-surface py-20 lg:py-28">
+    <section className="hairline-b overflow-x-clip bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-[84rem] px-5 lg:px-10">
         <SectionHeader
           kicker={section.kicker}

@@ -69,7 +69,7 @@ export default function RootLayout({
         <SvgFilters />
         <SiteHeader />
 
-        <main id="main" tabIndex={-1}>
+        <main id="main" tabIndex={-1} className="overflow-x-clip">
           {children}
         </main>
 

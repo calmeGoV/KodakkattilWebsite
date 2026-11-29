@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const MODES: { id: ConsultationMode; label: string }[] = [
   { id: "in-person", label: "In person" },
   { id: "teleconsultation", label: "Teleconsultation" },
+  { id: "video-consultation", label: "Video consultation" },
 ];
 
 /**

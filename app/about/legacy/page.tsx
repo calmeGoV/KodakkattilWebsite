@@ -122,6 +122,7 @@ function GenerationSection({
             src={gen.portrait ?? ancestorPortraitPlaceholder(gen.name, index)}
             alt={gen.portrait ? `Portrait of ${gen.name}` : ""}
             className="aspect-[4/5] w-full"
+            imageClassName="object-top"
             sizes="18rem"
           />
           {!gen.portrait && (

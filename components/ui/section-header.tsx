@@ -28,8 +28,8 @@ export function SectionHeader({
   const light = tone === "light";
 
   return (
-    <div className={cn("grid gap-8 lg:grid-cols-12", className)}>
-      <Reveal className="lg:col-span-7">
+    <div className={cn("grid grid-cols-1 gap-8 lg:grid-cols-12", className)}>
+      <Reveal className="min-w-0 lg:col-span-7">
         {kicker && (
           <p
             className={cn(
