@@ -321,21 +321,28 @@ function LineageLeaf({
       <p className="label-caps mt-2 text-surface/45">{copy(gen.title, "—")}</p>
 
       <div className="mt-6">
-        <ArchivalImage
-          src={gen.portrait ?? gen.image}
-          placeholderKey={gen.name}
-          placeholderOrdinal={index}
-          alt={
-            gen.portrait
-              ? `Portrait of ${gen.name}`
-              : copy(gen.artifact, `Archival image, generation ${index + 1}`)
-          }
-          className="aspect-[4/5] w-full"
-          imageClassName={gen.portrait ? "object-[center_15%]" : undefined}
-          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 21rem, 20rem"
-        />
+        {(gen.portrait || gen.image) && (
+          <ArchivalImage
+            src={gen.portrait ?? gen.image}
+            placeholderKey={gen.name}
+            placeholderOrdinal={index}
+            alt={
+              gen.portrait
+                ? `Portrait of ${gen.name}`
+                : copy(gen.artifact, `Archival image, generation ${index + 1}`)
+            }
+            className="aspect-[4/5] w-full"
+            imageClassName={gen.portrait ? "object-[center_15%]" : undefined}
+            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 21rem, 20rem"
+          />
+        )}
         {/* Letterpress caption under the plate. */}
-        <p className="mt-3 border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50">
+        <p
+          className={cn(
+            "border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50",
+            (gen.portrait || gen.image) && "mt-3",
+          )}
+        >
           {isTodo(gen.artifact) || !gen.artifact ? (
             <PlaceholderBadge label={gen.artifact ?? "TODO_ARTIFACT_CAPTION"} />
           ) : (

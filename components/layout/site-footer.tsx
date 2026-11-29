@@ -104,6 +104,17 @@ export function SiteFooter() {
                 </div>
               ))}
             </div>
+            <div className="mt-4 text-sm text-surface/75">
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-wrap items-center gap-x-2 py-0.5 hover:text-accent-glow"
+              >
+                <span className="text-surface/60">Instagram</span>
+                <span>Kodakkattil_ayurvedics</span>
+              </a>
+            </div>
           </div>
         </div>
 

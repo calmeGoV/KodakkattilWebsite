@@ -169,22 +169,26 @@ function GenerationSection({
           {gen.contribution}
         </p>
 
-        {gen.artifact && (
-          <figure className="mt-10 max-w-[38rem]">
-            <ArchivalImage
-              src={gen.image}
-              placeholderKey={gen.name}
-              placeholderOrdinal={index}
-              alt={gen.artifact}
-              className="aspect-[16/11] w-full"
-              sizes="(max-width: 1024px) 90vw, 38rem"
-            />
-            <figcaption className="mt-3 flex flex-wrap items-center gap-2 border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50">
+        {gen.artifact &&
+          (gen.image ? (
+            <figure className="mt-10 max-w-[38rem]">
+              <ArchivalImage
+                src={gen.image}
+                placeholderKey={gen.name}
+                placeholderOrdinal={index}
+                alt={gen.artifact}
+                className="aspect-[16/11] w-full"
+                sizes="(max-width: 1024px) 90vw, 38rem"
+              />
+              <figcaption className="mt-3 flex flex-wrap items-center gap-2 border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50">
+                {gen.artifact}
+              </figcaption>
+            </figure>
+          ) : (
+            <p className="mt-8 max-w-[38rem] border-l border-accent/40 pl-3 text-xs leading-relaxed text-surface/50">
               {gen.artifact}
-              {!gen.image && <PlaceholderBadge label="TODO_ARCHIVAL_SCAN" />}
-            </figcaption>
-          </figure>
-        )}
+            </p>
+          ))}
 
         {gen.preserved && gen.preserved.length > 0 && (
           <div className="mt-10 border-t border-accent/25 pt-6">
